@@ -3,9 +3,18 @@
 ( Comenzi:
 ./local.sh checker    => checker local
 
+cd tests
+make check            => verifica fara linter
+make lint             => verifica doar linter-ul
+make -i               => nu se blocheaza in erori (daca nu e gata totul)
+./run_all_tests.sh SAU ./nume_task  => verificare individuala (mai intai se da make -i)
+
+
 cd src
 make pack             => se pune pe Moodle
 
+
+XXXXXXXXXXXXX-NU-XXXXXXXXXXXXX
 cd checker
 ./checker.sh          => sterge folderul tests !!! - e folosit de local.sh, nu umblam
 )
