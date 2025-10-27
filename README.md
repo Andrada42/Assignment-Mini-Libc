@@ -1,5 +1,14 @@
 # Mini-libc
 
+( Comenzi:
+./local.sh checker    => checker local
+
+cd src
+make pack             => se pune pe Moodle
+
+cd checker
+./checker.sh          => sterge folderul tests !!! - e folosit de local.sh, nu umblam
+)
 ## Objectives
 
 - Learn about the structure and functionalities provided by the standard C library
