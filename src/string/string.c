@@ -146,16 +146,16 @@ char *strchr(const char *str, int c)
 		str++;
 	}
 	if(*str == c)
-		return str;
-	else
-		return NULL;
+		return (char *)str;		// Functia returneaza un char *, ci nu un const char *
+	else						// => Fara castare, putem avea undefined behaviour cand 
+		return NULL;			// incercam sa modificam datele la care pointeaza
 }
 
 char *strrchr(const char *str, int c)
 {
 	/* TODO: Implement strrchr(). */
 	if (str == NULL)
-	return NULL;
+		return NULL;
 
 	char *temp = strchr(str, c);
 	while(temp != NULL) {
@@ -164,7 +164,7 @@ char *strrchr(const char *str, int c)
 		temp = strchr(temp, c);
 	}
 	if(*str == c)
-		return str;
+		return (char *)str;
 	else
 		return NULL;
 }
@@ -173,7 +173,7 @@ char *strstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strstr(). */
 	if (needle == NULL || haystack == NULL)
-		return haystack;
+		return (char *)haystack;
 	// prima aparitie a lui needle in haystack
 
 	while (*haystack != '\0') {
@@ -185,7 +185,7 @@ char *strstr(const char *haystack, const char *needle)
 			needle_ptr++;
 		}
 		if (*needle_ptr == '\0')
-			return haystack;
+			return (char *)haystack;
 
 		haystack++;
 	}
@@ -197,7 +197,7 @@ char *strrstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strrstr(). */
 	if (needle == NULL || haystack == NULL)
-		return haystack;
+		return (char *)haystack;
 	// ultima aparitie a lui needle in haystack
 
 	const char *temp = strstr(haystack, needle);
@@ -211,7 +211,7 @@ char *strrstr(const char *haystack, const char *needle)
 	}
 	// Daca s-a intrat in while => haystack pointeza catre ultima aparitie
 	// a lui needle si aceasta exista cu siguranta
-	return haystack;
+	return (char *)haystack;
 }
 
 void *memcpy(void *destination, const void *source, size_t num)
