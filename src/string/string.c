@@ -217,23 +217,88 @@ char *strrstr(const char *haystack, const char *needle)
 void *memcpy(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memcpy(). */
+	// Deoarece copiem byte cu byte, iar un byte are maxim valoarea 2^8-1 = 255,
+	// folosim o castare la tipul unsigned char* pentru cei doi pointeri
+
+	// OBS: nu suporta suprapunere in memorie
+	// s = abcdefg
+	// dest = s + 2;
+	// src = s;
+	// num = 3
+	// => s = ababafg - pierdem c
+	unsigned char *dest_ptr = destination;
+	const unsigned char *src_ptr = source;
+
+	for (size_t i = 0; i < num; i++) {
+		dest_ptr[i] = src_ptr[i];
+	}
+
 	return destination;
 }
 
 void *memmove(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memmove(). */
+	// Exact ca memcpy doar ca suporta suprapunere in memorie
+	// s = abcdefg
+	// dest = s + 2;
+	// src = s;
+	// num = 3
+	// => s = ababcfg - nu mai pierdem c
+
+	unsigned char *dest_ptr = destination;
+	const unsigned char *src_ptr = source;
+	
+	if (dest_ptr < src_ptr || dest_ptr >= src_ptr + num) {
+		// => putem face copierea bye cu byte de la inceput spre final
+		// OBS: in ultimul caz, se poate face si din spre final spre inceput
+		for (size_t i = 0; i < num; i++) {
+			dest_ptr[i] = src_ptr[i];
+		}
+	} else {
+		// => se face de la final spre inceput, pentru a nu pierde date
+		// OBS: size_t e unsigned => cand i = 0 si se face i-- trebuie sa nu se faca overflow
+		//		facem asa incat i sa se opreasca atunci cand e 0
+		for (size_t i = num; i > 0; i--) {
+			dest_ptr[i - 1] = src_ptr[i - 1];
+		}
+	}
+
 	return destination;
 }
 
 int memcmp(const void *ptr1, const void *ptr2, size_t num)
 {
 	/* TODO: Implement memcmp(). */
-	return -1;
+	// Comparam byte cu byte
+	unsigned char *str1 = ptr1;
+	unsigned char *str2 = ptr1;
+
+	while (num > 0) {
+		if (*str1 > *str2)
+			return 1;
+		if (*str1 < *str2)
+			return -1;
+		
+		str1++;
+		str2++;
+		num--;
+	}
+	
+	return 0;
 }
 
 void *memset(void *source, int value, size_t num)
 {
 	/* TODO: Implement memset(). */
+	if (source == NULL)
+		return NULL;
+	
+	unsigned char *src_ptr = source;
+
+	for (size_t i = 0; i < num; i++) {
+		src_ptr[i] = (unsigned char)value;
+	}
+
 	return source;
 }
