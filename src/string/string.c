@@ -5,37 +5,125 @@
 char *strcpy(char *destination, const char *source)
 {
 	/* TODO: Implement strcpy(). */
-	return destination;
+	//	OBS: const char *source => pointeaza catre char-uri constante (nu pointerul in sine e constant)
+	if (source == NULL)
+		return NULL;
+
+	char *dest_ptr = destination;	
+	// Deoarece punem caracter cu caracter la adresa pointata de destination,
+	// e nevoie de un pointer temporar,
+	// ca sa nu pierdem adresa initiala a sirului de caractere.
+
+	while (*source != '\0') {	// Cat timp primul caracter din sirul la care pointeaza source e != NULL
+		*dest_ptr = *source;	// Punem in dest_ptr primul caracter din source
+		dest_ptr++;				// dest_ptr va pointa de la urmatorul caracter in colo
+		source++;				// source la fel
+	}
+	*dest_ptr = '\0';	// Punem NULL la final
+
+	return destination;	// Returnam adresa initiala = pointer-ul catre inceputul sirului de caractere
 }
 
 char *strncpy(char *destination, const char *source, size_t len)
 {
 	/* TODO: Implement strncpy(). */
+	if (source == NULL)
+		return NULL;
+
+	char *dest_ptr = destination;
+
+	while (*source != '\0' && len > 0) {
+		*dest_ptr = *source;
+		dest_ptr++;
+		source++;
+		len--;
+	}
+	// OBS: Daca strlen(source) >= len, nu se pune '\0' la final in destination
+	//		Se pune doar daca strlen(source) < len <=> len > 0
+	if (len > 0)
+		*dest_ptr = '\0';
+
 	return destination;
 }
 
 char *strcat(char *destination, const char *source)
 {
 	/* TODO: Implement strcat(). */
+	char *dest_ptr = destination;
+	// Parcurgem sirul pana ajungem la final cu pointer-ul dest_ptr
+	while (*dest_ptr != '\0') {
+		dest_ptr++;
+	}
+
+	while (*source != '\0') {
+		*dest_ptr = *source;
+		dest_ptr++;
+		source++;
+	}
+
+	*dest_ptr = '\0';
 	return destination;
 }
 
 char *strncat(char *destination, const char *source, size_t len)
 {
 	/* TODO: Implement strncat(). */
+	char *dest_ptr = destination;
+
+	while (*dest_ptr != '\0') {
+		dest_ptr++;
+	}
+
+	while (*source != '\0' && len > 0) {
+		*dest_ptr = *source;
+		dest_ptr++;
+		source++;
+		len--;
+	}
+
+	*dest_ptr = '\0';
 	return destination;
 }
 
 int strcmp(const char *str1, const char *str2)
 {
 	/* TODO: Implement strcmp(). */
-	return -1;
+	while (*str1 != '\0' && *str2 != '\0') {
+		if (*str1 > *str2)
+			return 1;
+		if (*str1 < *str2)
+			return -1;
+		
+		str1++;
+		str2++;
+	}
+
+	if (*str1 != '\0')
+		return 1;
+	if (*str2 != '\0')
+		return -1;
+	return 0;
 }
 
 int strncmp(const char *str1, const char *str2, size_t len)
 {
 	/* TODO: Implement strncmp(). */
-	return -1;
+	while (*str1 != '\0' && *str2 != '\0' && len > 0) {
+		if (*str1 > *str2)
+			return 1;
+		if (*str1 < *str2)
+			return -1;
+		
+		str1++;
+		str2++;
+		len--;
+	}
+	
+	if (*str1 != '\0' && len > 0)
+		return 1;
+	if (*str2 != '\0' && len > 0)
+		return -1;
+	return 0;
 }
 
 size_t strlen(const char *str)
@@ -51,25 +139,79 @@ size_t strlen(const char *str)
 char *strchr(const char *str, int c)
 {
 	/* TODO: Implement strchr(). */
-	return NULL;
+	if (str == NULL)
+		return NULL;
+
+	while (*str != c && *str != '\0') {
+		str++;
+	}
+	if(*str == c)
+		return str;
+	else
+		return NULL;
 }
 
 char *strrchr(const char *str, int c)
 {
 	/* TODO: Implement strrchr(). */
+	if (str == NULL)
 	return NULL;
+
+	char *temp = strchr(str, c);
+	while(temp != NULL) {
+		str = temp;
+		temp++;
+		temp = strchr(temp, c);
+	}
+	if(*str == c)
+		return str;
+	else
+		return NULL;
 }
 
 char *strstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strstr(). */
+	if (needle == NULL || haystack == NULL)
+		return haystack;
+	// prima aparitie a lui needle in haystack
+
+	while (*haystack != '\0') {
+		
+		const char *haystack_ptr = haystack;
+		const char *needle_ptr = needle;
+		while (*haystack_ptr == *needle_ptr && *needle_ptr != '\0') {
+			haystack_ptr++;
+			needle_ptr++;
+		}
+		if (*needle_ptr == '\0')
+			return haystack;
+
+		haystack++;
+	}
+	
 	return NULL;
 }
 
 char *strrstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strrstr(). */
-	return NULL;
+	if (needle == NULL || haystack == NULL)
+		return haystack;
+	// ultima aparitie a lui needle in haystack
+
+	const char *temp = strstr(haystack, needle);
+	if (temp == NULL)	// Daca nu se gaseste deloc needle in haystack
+		return NULL;
+
+	while (temp != NULL) {
+		haystack = temp;
+		temp++;
+		temp = strstr(temp, needle);
+	}
+	// Daca s-a intrat in while => haystack pointeza catre ultima aparitie
+	// a lui needle si aceasta exista cu siguranta
+	return haystack;
 }
 
 void *memcpy(void *destination, const void *source, size_t num)
