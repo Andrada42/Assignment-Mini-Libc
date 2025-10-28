@@ -257,7 +257,7 @@ void *memmove(void *destination, const void *source, size_t num)
 		}
 	} else {
 		// => se face de la final spre inceput, pentru a nu pierde date
-		// OBS: size_t e unsigned => cand i = 0 si se face i-- trebuie sa nu se faca overflow
+		// OBS: size_t e unsigned => cand i = 0 si se face i-- trebuie sa nu se faca underflow
 		//		facem asa incat i sa se opreasca atunci cand e 0
 		for (size_t i = num; i > 0; i--) {
 			dest_ptr[i - 1] = src_ptr[i - 1];
