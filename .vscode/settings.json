@@ -60,6 +60,7 @@
   "C_Cpp_Runner.useLinkTimeOptimization": false,
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
   "files.associations": {
-    "syscall_list.h": "c"
+    "syscall_list.h": "c",
+    "syscall.h": "c"
   }
 }
