@@ -8,5 +8,15 @@
 int stat(const char *restrict path, struct stat *restrict buf)
 {
 	/* TODO: Implement stat(). */
-	return -1;
+	// OBS: restrict => path este singurul mod prin care se va accesa memoria pe durata vietii pointerului
+	// Completeaza structura la care pointeaza buf cu
+	// informatii despre fisier-ul de la calea transmisa prin path.
+	long ret = syscall(__NR_stat, path, buf);
+
+	if (ret < 0) {
+		errno = -ret;
+		return -1;
+	}
+	
+	return 0;
 }
