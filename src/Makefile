@@ -17,7 +17,7 @@ SRCS = syscall.c \
        errno.c \
        crt/__libc_start_main.c 
 
-# TODO: Add sleep.c, nanosleep() and puts.c dependency.
+# TODO: Add sleep.c, nanosleep.c and puts.c dependency.
 
 OBJS = $(patsubst %.c,%.o,$(SRCS))
 
