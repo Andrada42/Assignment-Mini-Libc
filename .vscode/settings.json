@@ -39,7 +39,8 @@
   "C_Cpp_Runner.linkerArgs": [],
   "C_Cpp_Runner.includePaths": [
     "${workspaceFolder}/src/include",
-    "${workspaceFolder}/src/include/internal"
+    "${workspaceFolder}/src/include/internal",
+    "${workspaceFolder}/src/include/sys"
   ],
   "C_Cpp_Runner.includeSearch": [
     "*",
