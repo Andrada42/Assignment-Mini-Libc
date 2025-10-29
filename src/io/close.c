@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: BSD-3-Clause
 
-#include <unistd.h>
-#include <internal/syscall.h>
-#include <stdarg.h>
-#include <errno.h>
+#include <unistd.h>		// Header-ul unde e declarata functia close()
+#include <internal/syscall.h>	// Pentru a ne folosi de syscall()
+#include <stdarg.h>		// Pentru nr de parametrii variabil in functii
+#include <errno.h>		// Pentru a seta coduri de eroare
 
 int close(int fd)
 {
