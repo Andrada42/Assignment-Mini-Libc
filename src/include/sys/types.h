@@ -9,6 +9,8 @@ extern "C" {
 
 #include <internal/types.h>
 
+typedef long time_t;
+
 #ifdef __cplusplus
 }
 #endif
