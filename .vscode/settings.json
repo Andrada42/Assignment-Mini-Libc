@@ -61,6 +61,9 @@
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
   "files.associations": {
     "syscall_list.h": "c",
-    "syscall.h": "c"
+    "syscall.h": "c",
+    "stat.h": "c",
+    "errno.h": "c",
+    "types.h": "c"
   }
 }
