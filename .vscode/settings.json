@@ -65,6 +65,8 @@
     "syscall.h": "c",
     "stat.h": "c",
     "errno.h": "c",
-    "types.h": "c"
+    "types.h": "c",
+    "time.h": "c",
+    "unistd.h": "c"
   }
 }
