@@ -17,5 +17,5 @@ off_t lseek(int fd, off_t offset, int whence)
 		return -1;
 	}
 
-	return (off_t)ret;	// noul offset al fisierului
+	return (off_t)ret;	// Noul offset al fisierului
 }
