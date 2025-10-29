@@ -7,5 +7,13 @@
 int truncate(const char *path, off_t length)
 {
 	/* TODO: Implement truncate(). */
-	return -1;
+	// Modifica dimensiunea unui fisier prin nume (sau cale)
+	long ret = syscall(__NR_truncate, path, length);
+
+	if (ret < 0) {
+		errno = -ret;
+		return -1;
+	}
+
+	return (int)ret;	// Succes => ret = 0
 }
