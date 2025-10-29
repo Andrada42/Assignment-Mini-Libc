@@ -10,6 +10,7 @@ extern "C" {
 #include <internal/types.h>
 
 typedef long time_t;
+typedef long suseconds_t;
 
 #ifdef __cplusplus
 }
