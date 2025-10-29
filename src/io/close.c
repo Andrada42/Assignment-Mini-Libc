@@ -15,5 +15,5 @@ int close(int fd)
         return -1;
 	}
 	
-	return (int)ret;
+	return (int)ret;	// Daca a avut succes => ret = 0
 }
