@@ -1,31 +1,31 @@
 # Mini-libc
 
-## Comenzi folosite:
+## Quick Access Commands:
 
 ```bash
-$ ./local.sh checker  # rulare checker local (RECOMANDAT)
+$ ./local.sh checker  # run local checker (RECOMMENDED)
 ```
 ```bash
 $ cd tests
-$ make check          # verifica fara linter
+$ make check          # check without linter
 ```
 ```bash
 $ cd tests
-$ make lint           # verifica doar linter-ul
+$ make lint           # check only linter
 ```
 ```bash
 $ cd tests
-$ make -i             # nu se blocheaza in erori (daca nu e gata totul)
-$ ./run_all_tests.sh  # verifica toate testele
+$ make -i             # build tests & ignore errors
+$ ./run_all_tests.sh  # check all tests
 ```
 ```bash
 $ cd tests
-$ make -i             # nu se blocheaza in erori (daca nu e gata totul)
-$ ./test_name.sh      # verifica doar acest test
+$ make -i             # build tests & ignore errors
+$ ./test_name.sh      # check just one
 ```
 ```bash
 cd src
-make pack             # creeaza o arhiva .zip cu fisierele sursa
+make pack             # create a .zip archive containing the source files
 ```
 
 ## Objectives
