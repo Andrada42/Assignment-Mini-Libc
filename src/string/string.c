@@ -271,8 +271,8 @@ int memcmp(const void *ptr1, const void *ptr2, size_t num)
 {
 	/* TODO: Implement memcmp(). */
 	// Comparam byte cu byte
-	unsigned char *str1 = ptr1;
-	unsigned char *str2 = ptr1;
+	unsigned char *str1 = (unsigned char *)ptr1;
+	unsigned char *str2 = (unsigned char *)ptr2;
 
 	while (num > 0) {
 		if (*str1 > *str2)
