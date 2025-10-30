@@ -3,25 +3,25 @@
 ## Quick Access Commands:
 
 ```bash
-$ ./local.sh checker  # run local checker (RECOMMENDED)
+./local.sh checker  # run local checker (RECOMMENDED)
 ```
 ```bash
-$ cd tests
-$ make check          # check without linter
+cd tests
+make check          # check without linter
 ```
 ```bash
-$ cd tests
-$ make lint           # check only linter
+cd tests
+make lint           # check only linter
 ```
 ```bash
-$ cd tests
-$ make -i             # build tests & ignore errors
-$ ./run_all_tests.sh  # check all tests
+cd tests
+make -i             # build tests & ignore errors
+./run_all_tests.sh  # check all tests
 ```
 ```bash
-$ cd tests
-$ make -i             # build tests & ignore errors
-$ ./test_name.sh      # check just one
+cd tests
+make -i             # build tests & ignore errors
+./test_name.sh      # check just one
 ```
 ```bash
 cd src
