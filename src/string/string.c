@@ -4,7 +4,7 @@
 
 char *strcpy(char *destination, const char *source)
 {
-	/* TODO: Implement strcpy(). */
+	/* TODO (done): Implement strcpy(). */
 	//	OBS: const char *source => pointeaza catre char-uri constante (nu pointerul in sine e constant)
 	if (source == NULL)
 		return NULL;
@@ -26,7 +26,7 @@ char *strcpy(char *destination, const char *source)
 
 char *strncpy(char *destination, const char *source, size_t len)
 {
-	/* TODO: Implement strncpy(). */
+	/* TODO (done): Implement strncpy(). */
 	if (source == NULL)
 		return NULL;
 
@@ -48,7 +48,7 @@ char *strncpy(char *destination, const char *source, size_t len)
 
 char *strcat(char *destination, const char *source)
 {
-	/* TODO: Implement strcat(). */
+	/* TODO (done): Implement strcat(). */
 	char *dest_ptr = destination;
 	// Parcurgem sirul pana ajungem la final cu pointer-ul dest_ptr
 	while (*dest_ptr != '\0') {
@@ -67,7 +67,7 @@ char *strcat(char *destination, const char *source)
 
 char *strncat(char *destination, const char *source, size_t len)
 {
-	/* TODO: Implement strncat(). */
+	/* TODO (done): Implement strncat(). */
 	char *dest_ptr = destination;
 
 	while (*dest_ptr != '\0') {
@@ -87,7 +87,7 @@ char *strncat(char *destination, const char *source, size_t len)
 
 int strcmp(const char *str1, const char *str2)
 {
-	/* TODO: Implement strcmp(). */
+	/* TODO (done): Implement strcmp(). */
 	while (*str1 != '\0' && *str2 != '\0') {
 		if (*str1 > *str2)
 			return 1;
@@ -107,7 +107,7 @@ int strcmp(const char *str1, const char *str2)
 
 int strncmp(const char *str1, const char *str2, size_t len)
 {
-	/* TODO: Implement strncmp(). */
+	/* TODO (done): Implement strncmp(). */
 	while (*str1 != '\0' && *str2 != '\0' && len > 0) {
 		if (*str1 > *str2)
 			return 1;
@@ -138,7 +138,7 @@ size_t strlen(const char *str)
 
 char *strchr(const char *str, int c)
 {
-	/* TODO: Implement strchr(). */
+	/* TODO (done): Implement strchr(). */
 	if (str == NULL)
 		return NULL;
 
@@ -153,7 +153,7 @@ char *strchr(const char *str, int c)
 
 char *strrchr(const char *str, int c)
 {
-	/* TODO: Implement strrchr(). */
+	/* TODO (done): Implement strrchr(). */
 	if (str == NULL)
 		return NULL;
 
@@ -171,7 +171,7 @@ char *strrchr(const char *str, int c)
 
 char *strstr(const char *haystack, const char *needle)
 {
-	/* TODO: Implement strstr(). */
+	/* TODO (done): Implement strstr(). */
 	if (needle == NULL || haystack == NULL)
 		return (char *)haystack;
 	// prima aparitie a lui needle in haystack
@@ -194,7 +194,7 @@ char *strstr(const char *haystack, const char *needle)
 
 char *strrstr(const char *haystack, const char *needle)
 {
-	/* TODO: Implement strrstr(). */
+	/* TODO (done): Implement strrstr(). */
 	if (needle == NULL || haystack == NULL)
 		return (char *)haystack;
 	// ultima aparitie a lui needle in haystack
@@ -215,7 +215,7 @@ char *strrstr(const char *haystack, const char *needle)
 
 void *memcpy(void *destination, const void *source, size_t num)
 {
-	/* TODO: Implement memcpy(). */
+	/* TODO (done): Implement memcpy(). */
 	// Deoarece copiem byte cu byte, iar un byte are maxim valoarea 2^8-1 = 255,
 	// folosim o castare la tipul unsigned char* pentru cei doi pointeri
 
@@ -237,7 +237,7 @@ void *memcpy(void *destination, const void *source, size_t num)
 
 void *memmove(void *destination, const void *source, size_t num)
 {
-	/* TODO: Implement memmove(). */
+	/* TODO (done): Implement memmove(). */
 	// Exact ca memcpy doar ca suporta suprapunere in memorie
 	// s = abcdefg
 	// dest = s + 2;
@@ -268,7 +268,7 @@ void *memmove(void *destination, const void *source, size_t num)
 
 int memcmp(const void *ptr1, const void *ptr2, size_t num)
 {
-	/* TODO: Implement memcmp(). */
+	/* TODO (done): Implement memcmp(). */
 	// Comparam byte cu byte
 	unsigned char *str1 = (unsigned char *)ptr1;
 	unsigned char *str2 = (unsigned char *)ptr2;
@@ -289,7 +289,7 @@ int memcmp(const void *ptr1, const void *ptr2, size_t num)
 
 void *memset(void *source, int value, size_t num)
 {
-	/* TODO: Implement memset(). */
+	/* TODO (done): Implement memset(). */
 	if (source == NULL)
 		return NULL;
 

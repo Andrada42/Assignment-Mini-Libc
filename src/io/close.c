@@ -7,7 +7,7 @@
 
 int close(int fd)
 {
-	/* TODO: Implement close(). */
+	/* TODO (done): Implement close(). */
 	long ret = syscall(__NR_close, fd);
 
 	if (ret < 0) {

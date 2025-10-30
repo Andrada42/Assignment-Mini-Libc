@@ -14,7 +14,7 @@ typedef struct malloc_info {
 
 void *malloc(size_t size)
 {
-	/* TODO: Implement malloc(). */
+	/* TODO (done): Implement malloc(). */
 	// OBS: malloc(0) => NULL
 	// OBS: Checker-ul indica sa folosim mmap() din sys/mman.h
 	// OBS: Pentru free <=> munmap, e necesar sa stim cati bytes trebuie eliberati
@@ -54,7 +54,7 @@ void *malloc(size_t size)
 
 void *calloc(size_t nmemb, size_t size)
 {
-	/* TODO: Implement calloc(). */
+	/* TODO (done): Implement calloc(). */
 	if (size == 0)
 		return NULL;
 
@@ -74,7 +74,7 @@ void *calloc(size_t nmemb, size_t size)
 
 void free(void *ptr)
 {
-	/* TODO: Implement free(). */
+	/* TODO (done): Implement free(). */
 	if (ptr == NULL)
 		return;
 
@@ -86,7 +86,7 @@ void free(void *ptr)
 
 void *realloc(void *ptr, size_t size)
 {
-	/* TODO: Implement realloc(). */
+	/* TODO (done): Implement realloc(). */
 	if (size == 0)
 		return NULL;
 
@@ -104,7 +104,7 @@ void *realloc(void *ptr, size_t size)
 
 void *reallocarray(void *ptr, size_t nmemb, size_t size)
 {
-	/* TODO: Implement reallocarray(). */
+	/* TODO (done): Implement reallocarray(). */
 	// Realloc dar specifica nr. de elemente (nmemb) si nr. de bytes al unui element (size)
 	// Trateaza cu eroarea ENOMEM () cazurile in care
 	// 		size = 0

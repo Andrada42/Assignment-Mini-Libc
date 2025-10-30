@@ -6,7 +6,7 @@
 
 int fstat(int fd, struct stat *st)
 {
-	/* TODO: Implement fstat(). */
+	/* TODO (done): Implement fstat(). */
 	// Completeaza structura la care pointeaza st cu
 	// informatii despre fisier-ul din file descriptor.
 	long ret = syscall(__NR_fstat, fd, st);

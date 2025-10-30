@@ -7,7 +7,7 @@
 
 int stat(const char *restrict path, struct stat *restrict buf)
 {
-	/* TODO: Implement stat(). */
+	/* TODO (done): Implement stat(). */
 	// OBS: restrict => path este singurul mod prin care se va accesa memoria pe durata vietii pointerului
 	// Completeaza structura la care pointeaza buf cu
 	// informatii despre fisier-ul de la calea transmisa prin path.

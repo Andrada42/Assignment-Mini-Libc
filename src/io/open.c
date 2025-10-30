@@ -7,7 +7,7 @@
 
 int open(const char *filename, int flags, ...)
 {
-	/* TODO: Implement open system call. */
+	/* TODO (done): Implement open system call. */
 	// ... => poate fi sau nu transmise permisiunile
 	// Daca fisierul nu exista, trebuie creat => flag
 

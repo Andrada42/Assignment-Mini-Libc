@@ -6,7 +6,7 @@
 
 void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset)
 {
-	/* TODO: Implement mmap(). */
+	/* TODO (done): Implement mmap(). */
 	// Mapeaza undeva (la *addr daca e posibil) in VAS (Virtual Address Space) fisierul din fd
 	// length = dimesiunea de mapat (in bytes)
 	// prot = permisiuni (fiecare combinatie de biti inseamna ceva), 0 - 4
@@ -30,7 +30,7 @@ void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t offset)
 
 void *mremap(void *old_address, size_t old_size, size_t new_size, int flags)
 {
-	/* TODO: Implement mremap(). */
+	/* TODO (done): Implement mremap(). */
 	// Mareste/micsoreaza o regiune de memorie din VAS deja mapata
 
 	long ret = syscall(__NR_mremap, old_address, old_size, new_size, flags);
@@ -45,7 +45,7 @@ void *mremap(void *old_address, size_t old_size, size_t new_size, int flags)
 
 int munmap(void *addr, size_t length)
 {
-	/* TODO: Implement munmap(). */
+	/* TODO (done): Implement munmap(). */
 	// Elibereaza o regiune de memorie din VAS
 
 	long ret = syscall(__NR_munmap, addr, length);

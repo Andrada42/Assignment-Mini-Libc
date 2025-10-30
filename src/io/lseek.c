@@ -6,7 +6,7 @@
 
 off_t lseek(int fd, off_t offset, int whence)
 {
-	/* TODO: Implement lseek(). */
+	/* TODO (done): Implement lseek(). */
 	// Muta cursorul (offset-ul fisierului)
 	// offset = nr. de bytes
 	// whence = SEEK_SET/SEEK_CUR/SEEK_END

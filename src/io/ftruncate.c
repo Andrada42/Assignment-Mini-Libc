@@ -6,7 +6,7 @@
 
 int ftruncate(int fd, off_t length)
 {
-	/* TODO: Implement ftruncate(). */
+	/* TODO (done): Implement ftruncate(). */
 	// Modifica dimensiunea unui fisier prin file descriptor
 	long ret = syscall(__NR_ftruncate, fd, length);
 

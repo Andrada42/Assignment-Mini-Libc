@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-/* TODO: Add puts() declaration. */
+/* TODO (done): Add puts() declaration. */
 int puts(const char *str);
 
 #ifdef __cplusplus
