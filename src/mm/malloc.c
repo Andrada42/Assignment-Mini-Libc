@@ -65,7 +65,7 @@ void *calloc(size_t nmemb, size_t size)
 	if (mi == MAP_FAILED)
 		return NULL;
 
-	mi->size = size;
+	mi->size = nmemb * size;
 
 	void *ptr = (void *)(mi + 1);
 	ptr = memset(ptr, 0, size);	// Incarcam cu 0 fiecare byte
