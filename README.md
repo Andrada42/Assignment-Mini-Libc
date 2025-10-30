@@ -1,23 +1,33 @@
 # Mini-libc
 
-( Comenzi:
-./local.sh checker    => checker local
+## Comenzi folosite:
 
-cd tests
-make check            => verifica fara linter
-make lint             => verifica doar linter-ul
-make -i               => nu se blocheaza in erori (daca nu e gata totul)
-./run_all_tests.sh SAU ./nume_task  => verificare individuala (mai intai se da make -i)
-
-
+```bash
+$ ./local.sh checker  # rulare checker local (RECOMANDAT)
+```
+```bash
+$ cd tests
+$ make check          # verifica fara linter
+```
+```bash
+$ cd tests
+$ make lint           # verifica doar linter-ul
+```
+```bash
+$ cd tests
+$ make -i             # nu se blocheaza in erori (daca nu e gata totul)
+$ ./run_all_tests.sh  # verifica toate testele
+```
+```bash
+$ cd tests
+$ make -i             # nu se blocheaza in erori (daca nu e gata totul)
+$ ./test_name.sh      # verifica doar acest test
+```
+```bash
 cd src
-make pack             => se pune pe Moodle
+make pack             # creeaza o arhiva .zip cu fisierele sursa
+```
 
-
-XXXXXXXXXXXXX-NU-XXXXXXXXXXXXX
-cd checker
-./checker.sh          => sterge folderul tests !!! - e folosit de local.sh, nu umblam
-)
 ## Objectives
 
 - Learn about the structure and functionalities provided by the standard C library
