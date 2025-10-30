@@ -17,6 +17,6 @@ int stat(const char *restrict path, struct stat *restrict buf)
 		errno = -ret;
 		return -1;
 	}
-	
+
 	return 0;
 }

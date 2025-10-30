@@ -14,6 +14,6 @@ int close(int fd)
 		errno = -ret;
         return -1;
 	}
-	
+
 	return (int)ret;	// Daca a avut succes => ret = 0
 }

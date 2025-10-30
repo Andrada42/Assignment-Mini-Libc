@@ -28,7 +28,6 @@ void *malloc(size_t size)
 
 	if (size == 0)
 		return NULL;
-	
 	malloc_info *mi = mmap(NULL, size + sizeof(malloc_info),
 								PROT_READ | PROT_WRITE,
 								MAP_PRIVATE | MAP_ANONYMOUS,
@@ -50,7 +49,7 @@ void *malloc(size_t size)
 	mi->size = size;
 
 	void *ptr = (void *)(mi + 1);  // Adresa imediat dupa structul mi (de unde incep cei size bytes)
-	return ptr;	
+	return ptr;
 }
 
 void *calloc(size_t nmemb, size_t size)
@@ -78,7 +77,7 @@ void free(void *ptr)
 	/* TODO: Implement free(). */
 	if (ptr == NULL)
 		return;
-	
+
 	malloc_info *mi = (malloc_info *)ptr - 1;
 	// OBS: ptr trebuie castat mai intai ca sa putem face - 1
 
@@ -111,7 +110,7 @@ void *reallocarray(void *ptr, size_t nmemb, size_t size)
 	// 		size = 0
 	// 		nmemb * size > dimensiunea lui size_t (care e transmis la realloc)
 	// __SIZE_MAX__ = valoarea maxima a lui size_t (dar e un macro al compilatorului)
-	
+
 	if (size == 0 || nmemb > __SIZE_MAX__/size) {
 		errno = ENOMEM;
 		return NULL;

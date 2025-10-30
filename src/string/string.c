@@ -9,7 +9,7 @@ char *strcpy(char *destination, const char *source)
 	if (source == NULL)
 		return NULL;
 
-	char *dest_ptr = destination;	
+	char *dest_ptr = destination;
 	// Deoarece punem caracter cu caracter la adresa pointata de destination,
 	// e nevoie de un pointer temporar,
 	// ca sa nu pierdem adresa initiala a sirului de caractere.
@@ -93,7 +93,7 @@ int strcmp(const char *str1, const char *str2)
 			return 1;
 		if (*str1 < *str2)
 			return -1;
-		
+
 		str1++;
 		str2++;
 	}
@@ -113,12 +113,12 @@ int strncmp(const char *str1, const char *str2, size_t len)
 			return 1;
 		if (*str1 < *str2)
 			return -1;
-		
+
 		str1++;
 		str2++;
 		len--;
 	}
-	
+
 	if (*str1 != '\0' && len > 0)
 		return 1;
 	if (*str2 != '\0' && len > 0)
@@ -147,7 +147,7 @@ char *strchr(const char *str, int c)
 	}
 	if(*str == c)
 		return (char *)str;		// Functia returneaza un char *, ci nu un const char *
-	else						// => Fara castare, putem avea undefined behaviour cand 
+	else						// => Fara castare, putem avea undefined behaviour cand
 		return NULL;			// incercam sa modificam datele la care pointeaza
 }
 
@@ -177,7 +177,6 @@ char *strstr(const char *haystack, const char *needle)
 	// prima aparitie a lui needle in haystack
 
 	while (*haystack != '\0') {
-		
 		const char *haystack_ptr = haystack;
 		const char *needle_ptr = needle;
 		while (*haystack_ptr == *needle_ptr && *needle_ptr != '\0') {
@@ -189,7 +188,7 @@ char *strstr(const char *haystack, const char *needle)
 
 		haystack++;
 	}
-	
+
 	return NULL;
 }
 
@@ -248,7 +247,7 @@ void *memmove(void *destination, const void *source, size_t num)
 
 	unsigned char *dest_ptr = destination;
 	const unsigned char *src_ptr = source;
-	
+
 	if (dest_ptr < src_ptr || dest_ptr >= src_ptr + num) {
 		// => putem face copierea bye cu byte de la inceput spre final
 		// OBS: in ultimul caz, se poate face si din spre final spre inceput
@@ -279,12 +278,12 @@ int memcmp(const void *ptr1, const void *ptr2, size_t num)
 			return 1;
 		if (*str1 < *str2)
 			return -1;
-		
+
 		str1++;
 		str2++;
 		num--;
 	}
-	
+
 	return 0;
 }
 
@@ -293,7 +292,7 @@ void *memset(void *source, int value, size_t num)
 	/* TODO: Implement memset(). */
 	if (source == NULL)
 		return NULL;
-	
+
 	unsigned char *src_ptr = source;
 
 	for (size_t i = 0; i < num; i++) {

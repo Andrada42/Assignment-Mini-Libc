@@ -15,6 +15,6 @@ int fstat(int fd, struct stat *st)
 		errno = -ret;
 		return -1;
 	}
-	
+
 	return 0;
 }

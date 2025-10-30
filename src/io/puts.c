@@ -12,6 +12,6 @@ int puts(const char *str) {
         return -1;  // EOF
     if (write(1, "\n", 1) < 0)
         return -1;  // EOF
-    
+
     return len +1;  // Succes => orice valoare >= 0 (in acest caz nr. de caractere scrise)
 }
