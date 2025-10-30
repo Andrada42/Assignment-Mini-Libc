@@ -59,7 +59,7 @@ void *calloc(size_t nmemb, size_t size)
 	if (size == 0)
 		return NULL;
 
-	malloc_info *mi = mmap(NULL, size + sizeof(malloc_info),
+	malloc_info *mi = mmap(NULL, nmemb * size + sizeof(malloc_info),
 								PROT_READ | PROT_WRITE,
 								MAP_PRIVATE | MAP_ANONYMOUS,
 								-1, 0);
